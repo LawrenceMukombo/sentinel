@@ -1,0 +1,42 @@
+{
+  "Central Province": {
+    "file": "/geojson/wards/central-province.geojson",
+    "count": 180
+  },
+  "Copperbelt Province": {
+    "file": "/geojson/wards/copperbelt-province.geojson",
+    "count": 253
+  },
+  "Eastern Province": {
+    "file": "/geojson/wards/eastern-province.geojson",
+    "count": 206
+  },
+  "Luapula Province": {
+    "file": "/geojson/wards/luapula-province.geojson",
+    "count": 169
+  },
+  "Lusaka Province": {
+    "file": "/geojson/wards/lusaka-province.geojson",
+    "count": 130
+  },
+  "Muchinga Province": {
+    "file": "/geojson/wards/muchinga-province.geojson",
+    "count": 104
+  },
+  "Northern Province": {
+    "file": "/geojson/wards/northern-province.geojson",
+    "count": 180
+  },
+  "North-Western Province": {
+    "file": "/geojson/wards/north-western-province.geojson",
+    "count": 162
+  },
+  "Southern Province": {
+    "file": "/geojson/wards/southern-province.geojson",
+    "count": 242
+  },
+  "Western Province": {
+    "file": "/geojson/wards/western-province.geojson",
+    "count": 227
+  }
+}

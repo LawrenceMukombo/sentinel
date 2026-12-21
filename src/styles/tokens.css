@@ -1,0 +1,60 @@
+/* Sentinel Case Intelligence — Zambia Police Service Design Tokens
+ * Palette: Deep Police Navy chrome (#0b1f3a), Zambian Emerald Green (#147a3d),
+ * Ceremonial Brass/Gold (#c59300), and crisp neutral slate/white operational canvas.
+ * Spacing: 8px rhythm. Typography: IBM Plex Sans + IBM Plex Mono. WCAG 2.2 AA.
+ */
+
+:root {
+  /* Surfaces */
+  --sentinel-bg-canvas: #f4f6f9;
+  --sentinel-bg-surface: #ffffff;
+  --sentinel-bg-subtle: #edf1f6;
+  --sentinel-bg-nav: #0b1f3a;
+  --sentinel-bg-nav-hover: #132f55;
+  --sentinel-bg-nav-active: #147a3d;
+
+  /* Borders */
+  --sentinel-border: #d5dde7;
+  --sentinel-border-strong: #b0bfd0;
+  --sentinel-border-nav: rgba(255, 255, 255, 0.14);
+
+  /* Text */
+  --sentinel-text-primary: #0f1f33;
+  --sentinel-text-secondary: #3e5066;
+  --sentinel-text-muted: #5a6d84;
+  --sentinel-text-inverse: #f8fafc;
+
+  /* Zambia Police Accents */
+  --sentinel-accent: #147a3d;
+  --sentinel-accent-hover: #0f6130;
+  --sentinel-accent-soft: #e9f6ee;
+  --sentinel-accent-border: #9bd6b2;
+
+  --sentinel-gold: #c59300;
+  --sentinel-gold-soft: #fdf7e3;
+  --sentinel-gold-border: #ead286;
+
+  --sentinel-copper: #ef7d00;
+  --sentinel-crimson: #c81e1e;
+
+  /* Semantic Statuses */
+  --sentinel-success: #147a3d;
+  --sentinel-success-bg: #e9f6ee;
+  --sentinel-success-border: #9bd6b2;
+
+  --sentinel-warning: #92400e;
+  --sentinel-warning-bg: #fef9eb;
+  --sentinel-warning-border: #f5d08a;
+
+  --sentinel-danger: #991b1b;
+  --sentinel-danger-bg: #fef2f2;
+  --sentinel-danger-border: #f5b8b8;
+
+  --sentinel-info: #1e40af;
+  --sentinel-info-bg: #eff6ff;
+  --sentinel-info-border: #bfdbfe;
+
+  /* Typography */
+  --sentinel-font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --sentinel-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}

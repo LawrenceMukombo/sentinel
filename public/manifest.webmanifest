@@ -1,0 +1,9 @@
+{
+  "name": "Sentinel Case Intelligence",
+  "short_name": "Sentinel",
+  "description": "Governed criminal case-management and GSB partner interoperability console (Sandbox)",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f7fa",
+  "theme_color": "#0f2744"
+}

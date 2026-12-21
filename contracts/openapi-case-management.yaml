@@ -1,0 +1,61 @@
+openapi: 3.1.0
+info:
+  title: Sentinel Case Management Core API (Sandbox Stub)
+  version: 1.0.0-sandbox
+  description: >
+    Authoritative criminal case-management REST/JSON contract for Sentinel.
+    All endpoints enforce OIDC/SSO + MFA, RBAC + ABAC policy checks, correlation IDs,
+    and append-only cryptographic audit logging.
+servers:
+  - url: http://localhost:4010/api/v1
+    description: Local Sandbox Mock Server (Fictional Data Only)
+paths:
+  /cases:
+    get:
+      summary: Permission-aware case registry search
+      parameters:
+        - name: q
+          in: query
+          schema: { type: string }
+        - name: stage
+          in: query
+          schema: { type: string }
+        - name: sensitivity
+          in: query
+          schema: { type: string, enum: [OFFICIAL, RESTRICTED, CONFIDENTIAL, SEALED] }
+      responses:
+        '200':
+          description: Filtered and field-redacted list of entitled case records.
+    post:
+      summary: Submit new incident report for supervisory triage
+      responses:
+        '201':
+          description: Report created with immutable initial version and audit event.
+  /cases/{caseId}/stage:
+    post:
+      summary: Advance case workflow stage with documented reason and gate verification
+      parameters:
+        - name: caseId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Stage transitioned and logged in immutable timeline.
+  /evidence/{evidenceId}/verify-hash:
+    post:
+      summary: Verify SHA-256 integrity of sealed digital evidence item
+      parameters:
+        - name: evidenceId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Hash verification result logged in custody chain and audit stream.
+  /audit/events:
+    get:
+      summary: Query append-only hash-chained audit events (Compliance / Auditor role)
+      responses:
+        '200':
+          description: Sequential audit stream with prevHash and eventHash fields.

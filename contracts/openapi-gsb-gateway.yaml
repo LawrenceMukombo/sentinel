@@ -1,0 +1,59 @@
+openapi: 3.1.0
+info:
+  title: Sentinel Government Service Bus (GSB) Gateway API (Sandbox Stub)
+  version: 1.0.0-sandbox
+  description: >
+    Dedicated gsb-gateway interoperability service contract. Enforces mTLS, OAuth 2.1
+    workload identity, purpose limitation, bounded date windows, mandatory human approval,
+    idempotency keys, correlation IDs, and response provenance without overwriting local facts.
+servers:
+  - url: http://localhost:4010/api/v1/gsb
+    description: Local GSB Gateway Sandbox Stub (No live partner connections)
+paths:
+  /contracts:
+    get:
+      summary: List registered Government Service Bus (GSB) service contracts and health status
+      responses:
+        '200':
+          description: Service contract catalog with Sandbox/Onboarding/Connected/Degraded/Offline status.
+  /requests:
+    post:
+      summary: Draft a narrowly scoped GSB partner request (routed to mandatory approval gate)
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: { type: string }
+        - name: X-Correlation-Id
+          in: header
+          required: true
+          schema: { type: string }
+      responses:
+        '201':
+          description: Request validated by policy engine and queued for approval.
+        '422':
+          description: Rejected by policy engine (missing legal basis, unbounded window, or bulk query).
+  /requests/{requestId}/transmit:
+    post:
+      summary: Transmit a formally approved GSB request via partner adapter
+      parameters:
+        - name: requestId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '202':
+          description: Request transmitted; encrypted response stored with provenance pending human review.
+        '403':
+          description: Transmission blocked — mandatory supervisory/compliance approval missing.
+  /requests/{requestId}/review:
+    post:
+      summary: Record human reviewer decision on received GSB partner response
+      parameters:
+        - name: requestId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Provenance decision recorded; local case facts remain preserved.
